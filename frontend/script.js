@@ -1,56 +1,71 @@
-document.getElementById("eventForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
+function generatePlan() {
 
-    const resultDiv = document.getElementById("result");
-    resultDiv.innerHTML = "Generating AI Plan... ⏳";
+const eventName = document.getElementById("eventName").value;
+const eventDate = document.getElementById("eventDate").value;
+const budget = document.getElementById("budget").value;
+const venue = document.getElementById("venue").value;
 
-    const eventData = {
-        name: document.getElementById("name").value,
-        date: document.getElementById("date").value,
-        budget: parseInt(document.getElementById("budget").value),
-        venue: document.getElementById("venue").value
-    };
+const data = {
+name: eventName,
+date: eventDate,
+budget: parseInt(budget),
+venue: venue
+};
 
-    try {
-        const response = await fetch("http://127.0.0.1:8000/create-event", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(eventData)
-        });
+fetch("http://127.0.0.1:8000/generate-plan", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(data)
+})
+.then(response => response.json())
+.then(result => {
 
-        const data = await response.json();
+let output = `
 
-        resultDiv.innerHTML = `
-            <div class="result-card">
-                <h2>${data["Event Name"]}</h2>
-                <p><strong>Date:</strong> ${data["Date"]}</p>
-                <p><strong>Venue:</strong> ${data["Venue"]}</p>
+<h2>${result["Event Name"]}</h2>
 
-                <h3>Budget Allocation</h3>
-                <ul>
-                    <li>Decorations: ₹${data["Budget Allocation"]["Decorations"]}</li>
-                    <li>Food & Snacks: ₹${data["Budget Allocation"]["Food & Snacks"]}</li>
-                    <li>Marketing: ₹${data["Budget Allocation"]["Marketing"]}</li>
-                    <li>Miscellaneous: ₹${data["Budget Allocation"]["Miscellaneous"]}</li>
-                </ul>
+<h3>📅 Date</h3>
+<p>${result["Date"]}</p>
 
-                <h3>Schedule</h3>
-                <ul>
-                    ${data["Schedule"].map(item => `<li>${item}</li>`).join("")}
-                </ul>
+<h3>📍 Venue</h3>
+<p>${result["Venue"]}</p>
 
-                <h3>Task Checklist</h3>
-                <ul>
-                    ${data["Task Checklist"].map(task => `<li>${task}</li>`).join("")}
-                </ul>
+<h3>💰 Budget Allocation</h3>
+<ul>
+<li>Decorations: ₹${result["Budget Allocation"]["Decorations"]}</li>
+<li>Food & Snacks: ₹${result["Budget Allocation"]["Food & Snacks"]}</li>
+<li>Marketing: ₹${result["Budget Allocation"]["Marketing"]}</li>
+<li>Miscellaneous: ₹${result["Budget Allocation"]["Miscellaneous"]}</li>
+</ul>
 
-                <p class="status">${data["Status"]}</p>
-            </div>
-        `;
+<h3>🕒 Schedule</h3>
+<ul>
+${result["Schedule"].map(item => `<li>${item}</li>`).join("")}
+</ul>
 
-    } catch (error) {
-        resultDiv.innerHTML = "❌ Error connecting to backend.";
-    }
+<h3>✅ Task Checklist</h3>
+<ul>
+${result["Task Checklist"].map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<p style="color:green;font-weight:bold;margin-top:20px;">
+${result["Status"]}
+</p>
+
+`;
+
+document.getElementById("result").innerHTML = output;
+
+})
+.catch(error => {
+
+document.getElementById("result").innerHTML =
+"<p style='color:red;'>Error connecting to backend</p>";
+
+console.error(error);
+
 });
+
+}

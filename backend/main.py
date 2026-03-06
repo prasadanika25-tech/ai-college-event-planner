@@ -4,16 +4,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
-# ✅ CORS FIX (very important for frontend connection)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # allows frontend to connect
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Event model
 class Event(BaseModel):
     name: str
     date: str
@@ -26,10 +24,9 @@ def home():
     return {"message": "AI College Event Planner is running 🚀"}
 
 
-@app.post("/create-event")
+@app.post("/generate-plan")
 def create_event(event: Event):
 
-    # 🔹 Simulated AI response (since free plan has no API quota)
     return {
         "Event Name": event.name,
         "Date": event.date,

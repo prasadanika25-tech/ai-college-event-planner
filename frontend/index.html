@@ -1,25 +1,41 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <title>AI College Event Planner</title>
-    <link rel="stylesheet" href="style.css">
+<title>AI College Event Planner</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>AI College Event Planner 🎉</h1>
+<div class="container">
 
-        <form id="eventForm">
-            <input type="text" id="name" placeholder="Event Name" required>
-            <input type="text" id="date" placeholder="Event Date" required>
-            <input type="number" id="budget" placeholder="Budget" required>
-            <input type="text" id="venue" placeholder="Venue" required>
-            <button type="submit">Generate Plan</button>
-        </form>
+<h1>🎉 AI College Event Planner</h1>
+<p class="subtitle">Plan college events using AI</p>
 
-        <div id="result"></div>
-    </div>
+<div class="card">
 
-    <script src="script.js"></script>
+<input id="eventName" placeholder="Event Name">
+
+<input id="eventDate" placeholder="Event Date">
+
+<input id="budget" placeholder="Budget">
+
+<input id="venue" placeholder="Venue">
+
+<button onclick="generatePlan()">Generate AI Plan</button>
+
+</div>
+
+<div class="result-card">
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
